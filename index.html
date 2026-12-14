@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irregular verbs flashcards</title>
+<meta name="claude:search" content="A flashcard game for learning 221 English irregular verbs in five packs: base form, past simple and past participle. Each card shows the French translation, and the back gives an example sentence in the past simple and one in the present perfect. Choose the 52 core verbs, 48 extra, 50 more common ones, 39 prefixed verbs or 32 rare and old-fashioned ones. Flip cards and mark them known or again, or switch to typing mode and write both forms to score points and build a streak. Bright pencil-yellow cards on a dark desk, like a pack of revision cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#20302a,#101814);--desk:light-dark(#2c4038,#17221d);--card:#ffd23f;--back:#fff8e1;--ink:#1b1b1b;--paper:light-dark(#f4f1e8,#e9e4d6);--acc:#e8452c;--ok:#1f9d63;--mute:light-dark(#c9d6cf,#9fb3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px max(16px,4vw) 6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between;max-width:980px;margin:auto}
+h1{font:800 clamp(30px,6vw,46px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--card)}
+.sub{margin:4px 0 0;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;background:var(--desk);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;color:var(--paper);padding:0 14px;min-height:44px;border-radius:9px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.modelab{color:var(--mute);font-weight:400;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;max-width:980px;margin:8px auto 0;padding:0 max(16px,4vw);align-items:center}
+.stat{background:var(--desk);border-radius:10px;padding:6px 12px;font-weight:700}
+.stat b{color:var(--card);font:800 20px "Baloo 2",sans-serif;margin-right:4px}
+.prog{flex:1 1 180px;height:12px;background:var(--desk);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+</style>
+<header>
+  <div>
+    <h1>Irregular verbs</h1>
+    <p class="sub">Base form · past simple · past participle</p>
+  </div>
+  <div class="modes">
+    <span class="modelab" id="modelab">Select play mode →</span>
+    <div class="seg" role="group" aria-labelledby="modelab">
+      <button id="m-flip" aria-pressed="true">Flip cards</button>
+      <button id="m-type" aria-pressed="false">Type answers</button>
+    </div>
+  </div>
+</header>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Which verbs">
+    <button id="s-core" aria-pressed="true">52 core</button>
+    <button id="s-extra" aria-pressed="false">48 extra</button>
+    <button id="s-plus" aria-pressed="false">50 extra+++</button>
+    <button id="s-prefix" aria-pressed="false">39 prefixed</button>
+    <button id="s-rare" aria-pressed="false">32 rare</button>
+  </div>
+  <span class="stat"><b id="known">0</b>known</span>
+  <span class="stat"><b id="streak">0</b>streak</span>
+  <div class="prog" aria-label="Progress"><i id="pbar"></i></div>
+</div>
+
+<style>
+main{max-width:980px;margin:auto;padding:18px max(16px,4vw) 28px;display:grid;justify-items:center;gap:16px}
+.stage{perspective:1200px;width:min(560px,100%);height:clamp(480px,130vw,520px)}
+.fr{display:block;margin-top:2.4em;font-size:clamp(18px,4.5vw,22px);font-weight:700;opacity:.75}
+.forms .ex{border-top:1px dashed rgba(0,0,0,.18);padding-top:8px;grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}
+.forms .ex span{color:var(--acc);opacity:1}
+.forms em{font-style:normal;font-size:clamp(15px,3.8vw,17px);line-height:1.35}
+.forms em b{background:#ffe27a;padding:0 3px;border-radius:3px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s;cursor:pointer;border:0;padding:0;background:none}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--ink);box-shadow:0 14px 0 -4px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.4) inset}
+.front{background:var(--card);background-image:repeating-linear-gradient(transparent 0 38px,rgba(0,0,0,.07) 38px 40px)}
+.backf{background:var(--back);transform:rotateY(180deg)}
+.tag{position:absolute;top:14px;left:18px;font-weight:700;font-size:14px;opacity:.65}
+.core{position:absolute;top:14px;right:18px;font-size:13px;font-weight:700;background:var(--ink);color:var(--card);border-radius:99px;padding:2px 10px}
+.verb{font:800 clamp(44px,11vw,76px)/1 "Baloo 2",sans-serif}
+.hint{position:absolute;bottom:14px;width:100%;left:0;font-size:14px;opacity:.6}
+.forms{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding-top:4px}
+.forms .mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.forms .exs{margin-top:auto;display:grid;gap:7px}
+.forms .mid,.forms .exs{grid-template-columns:minmax(0,1fr);padding-left:0}
+.forms div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);align-items:baseline;gap:8px;text-align:left;padding-left:40px}
+.forms span{font-size:14px;font-weight:700;opacity:.6}
+.forms strong{font:800 clamp(32px,8vw,46px)/1.05 "Baloo 2",sans-serif}
+.forms strong.long{font-size:clamp(24px,6vw,32px)}
+.forms .b strong{font:700 clamp(15px,3.8vw,17px)/1.35 Nunito,system-ui,sans-serif}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btns button,.go{min-height:52px;padding:0 22px;border-radius:14px;border:0;font-weight:800;font-size:17px;cursor:pointer;color:#fff}
+.again{background:var(--acc)}.knew{background:var(--ok)}
+.flipb{background:var(--card);color:var(--ink)!important}
+form{width:min(560px,100%);display:grid;gap:10px}
+label{font-weight:700;color:var(--mute);font-size:15px}
+input{width:100%;min-height:50px;border-radius:12px;border:2px solid transparent;background:var(--paper);color:var(--ink);padding:0 14px;font-size:18px}
+input.right{border-color:var(--ok);background:#dff5e9}input.wrong{border-color:var(--acc);background:#fde3de}
+.go{background:var(--card);color:var(--ink)}
+.msg{min-height:1.5em;font-weight:700;text-align:center}
+.keys{color:var(--mute);font-size:14px;text-align:center;margin:0}
+.done{background:var(--desk);border-radius:18px;padding:22px;text-align:center;width:min(560px,100%)}
+.done h2{font:800 32px/1.1 "Baloo 2",sans-serif;color:var(--card);margin:0 0 6px}
+</style>
+<main>
+  <div class="stage" id="stage">
+    <button class="card" id="card" aria-label="Flashcard: press to turn over">
+      <div class="face front">
+        <span class="tag" id="count"></span><span class="core" id="corebadge">core</span>
+        <div><span class="verb" id="base"></span><span class="fr" lang="fr" id="fr"></span></div>
+        <span class="hint" id="hint">Say both forms, then tap to check</span>
+      </div>
+      <div class="face backf">
+        <div class="forms">
+          <div class="b"><span>Base form</span><strong id="b2"></strong></div>
+          <div class="mid">
+            <div><span>Past simple</span><strong id="ps"></strong></div>
+            <div><span>Past participle</span><strong id="pp"></strong></div>
+          </div>
+          <div class="exs">
+            <div class="ex"><span>Past simple</span><em id="ex1"></em></div>
+            <div class="ex"><span>Present perfect</span><em id="ex2"></em></div>
+          </div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <div class="btns" id="flipbtns">
+    <button class="flipb" id="turn">Turn over</button>
+    <button class="again" id="again" hidden>Again</button>
+    <button class="knew" id="knew" hidden>I knew it</button>
+  </div>
+
+  <form id="typeform" hidden autocomplete="off">
+    <label for="in-ps">Past simple</label>
+    <input id="in-ps" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+    <label for="in-pp">Past participle</label>
+    <input id="in-pp" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+    <button class="go" id="check">Check</button>
+  </form>
+  <p class="msg" id="msg" aria-live="polite"></p>
+
+  <div class="done" id="done" hidden>
+    <h2>Pack finished!</h2>
+    <p id="donetext"></p>
+    <div class="btns"><button class="knew" id="restart">Start again</button><button class="again" id="redo">Only the ones I missed</button></div>
+  </div>
+  <p class="keys">Keyboard: <b>Space</b> turn over · <b>1</b> again · <b>2</b> I knew it · <b>Enter</b> check</p>
+</main>
+
+<script>
+{
+// base | past simple | past participle | French | past simple sentence | present perfect sentence (*...* = verb form)
+const C=`be|was / were|been|être|I *was* tired after the match.|I *have been* to London three times.
+begin|began|begun|commencer|The film *began* at eight o'clock.|The lesson *has* already *begun*.
+break|broke|broken|casser|Tom *broke* his arm last winter.|Oh no! I *have broken* my glasses.
+bring|brought|brought|apporter|She *brought* a cake to the party.|*Have* you *brought* your homework?
+buy|bought|bought|acheter|We *bought* a new car in May.|I *have* just *bought* a new phone.
+build|built|built|construire|They *built* the bridge in 1990.|My dad *has built* a treehouse for us.
+choose|chose|chosen|choisir|She *chose* the red dress yesterday.|*Have* you *chosen* a book yet?
+come|came|come|venir|My cousins *came* to visit last weekend.|Winter *has come* early this year.
+cost|cost|cost|coûter|The tickets *cost* twenty euros.|This trip *has cost* a lot of money.
+cut|cut|cut|couper|I *cut* my finger while I was cooking.|*Has* anyone *cut* the cake yet?
+do|did|done|faire|I *did* my homework after dinner.|*Have* you *done* your homework?
+draw|drew|drawn|dessiner|She *drew* a horse in art class.|He *has drawn* a map of the island.
+drive|drove|driven|conduire|Mum *drove* us to school this morning.|*Have* you ever *driven* a car?
+eat|ate|eaten|manger|We *ate* pizza last night.|I *have* never *eaten* sushi.
+feel|felt|felt|sentir, ressentir|I *felt* sick after the boat trip.|I *have* never *felt* so happy.
+find|found|found|trouver|I *found* my keys under the sofa.|*Have* you *found* your phone yet?
+get|got|got|obtenir, recevoir|I *got* a letter from my grandmother yesterday.|Our team *has got* better this year.
+give|gave|given|donner|She *gave* me a present for my birthday.|The teacher *has given* us a lot of homework.
+go|went|gone|aller|We *went* to the beach on Sunday.|My parents *have gone* to the market.
+have|had|had|avoir|We *had* a great holiday last summer.|I *have had* this bike for two years.
+hear|heard|heard|entendre|I *heard* a strange noise last night.|*Have* you *heard* the news?
+hold|held|held|tenir|She *held* the baby carefully.|He *has held* the world record since 2019.
+keep|kept|kept|garder|He *kept* all his old toys in a box.|She *has kept* her promise.
+know|knew|known|savoir, connaître|I *knew* all the answers in the test.|I *have known* Sara since primary school.
+leave|left|left|partir, quitter, laisser|The train *left* at six o'clock.|Ana *has* just *left* the house.
+lead|led|led|mener, guider|The guide *led* us through the forest.|She *has led* the team to three victories.
+let|let|let|laisser, permettre|My parents *let* me stay up late on Saturday.|Mum *has* never *let* me stay out late.
+lie|lay|lain|être allongé|The cat *lay* in the sun all afternoon.|He *has lain* in bed all morning.
+lose|lost|lost|perdre|We *lost* the match on Saturday.|I *have lost* my keys again!
+make|made|made|faire, fabriquer|We *made* a cake for Dad's birthday.|She *has made* new friends at school.
+mean|meant|meant|vouloir dire, signifier|I *meant* to call you yesterday, sorry.|This trip *has meant* a lot to me.
+meet|met|met|rencontrer|I *met* my best friend at summer camp.|*Have* you *met* our new teacher?
+pay|paid|paid|payer|Dad *paid* for the tickets.|*Have* you *paid* for your lunch?
+put|put|put|mettre|I *put* the milk in the fridge.|Where *have* you *put* my book?
+run|ran|run|courir|She *ran* five kilometres yesterday.|I *have* never *run* a marathon.
+say|said|said|dire|He *said* goodbye and left.|What *has* she *said* to you?
+see|saw|seen|voir|We *saw* a great film last night.|I *have* never *seen* snow.
+sell|sold|sold|vendre|They *sold* their house last year.|The shop *has sold* all the tickets.
+send|sent|sent|envoyer|I *sent* her a message this morning.|*Have* you *sent* the email yet?
+set|set|set|poser, fixer|The sun *set* at seven o'clock.|The teacher *has set* a date for the test.
+sit|sat|sat|s'asseoir|We *sat* in the front row.|He *has sat* at his desk all day.
+speak|spoke|spoken|parler|She *spoke* to the head teacher yesterday.|*Have* you ever *spoken* to a famous person?
+spend|spent|spent|dépenser, passer (du temps)|We *spent* a week in Spain.|I *have spent* all my pocket money.
+stand|stood|stood|être debout|We *stood* in the rain for an hour.|He *has stood* there since nine o'clock.
+take|took|taken|prendre|I *took* the bus to school.|*Have* you *taken* your medicine?
+teach|taught|taught|enseigner|My grandmother *taught* me to swim.|Mr Brown *has taught* here for twenty years.
+tell|told|told|dire, raconter|She *told* us a funny story.|*Have* you *told* your parents?
+think|thought|thought|penser|I *thought* the test was easy.|*Have* you *thought* about my question?
+understand|understood|understood|comprendre|I *understood* everything in the lesson.|*Have* you *understood* the instructions?
+wear|wore|worn|porter (un vêtement)|She *wore* a blue dress to the party.|I *have worn* these shoes every day this week.
+win|won|won|gagner|Our team *won* the match on Sunday.|She *has won* three medals this year.
+write|wrote|written|écrire|I *wrote* a letter to my pen friend.|She *has written* two books.`;
+const X=`read|read|read|lire|I *read* a great book last month.|*Have* you *read* this book?
+fight|fought|fought|se battre, combattre|The two boys *fought* in the playground.|My brother and I *have* never *fought* about money.
+fly|flew|flown|voler (dans les airs)|We *flew* to Rome last summer.|*Have* you ever *flown* in a plane?
+fall|fell|fallen|tomber|She *fell* off her bike yesterday.|The leaves *have fallen* from the trees.
+forget|forgot|forgotten|oublier|I *forgot* my umbrella this morning.|Oh no, I *have forgotten* her name!
+forgive|forgave|forgiven|pardonner|She *forgave* her brother for breaking her phone.|*Have* you *forgiven* me?
+freeze|froze|frozen|geler|The lake *froze* last winter.|My hands *have frozen*!
+sleep|slept|slept|dormir|I *slept* for ten hours last night.|The baby *has slept* all afternoon.
+swim|swam|swum|nager|We *swam* in the sea every day.|I *have* never *swum* in a lake.
+sing|sang|sung|chanter|She *sang* a song at the concert.|*Have* you ever *sung* on stage?
+drink|drank|drunk|boire|I *drank* a glass of orange juice.|*Have* you *drunk* enough water today?
+ring|rang|rung|sonner|The phone *rang* during dinner.|The bell *has* just *rung*.
+sink|sank|sunk|couler|The Titanic *sank* in 1912.|The sun *has sunk* behind the hills.
+throw|threw|thrown|lancer, jeter|He *threw* the ball to his dog.|Who *has thrown* paper on the floor?
+grow|grew|grown|grandir, pousser|These tomatoes *grew* very fast.|You *have grown* so much since last year!
+blow|blew|blown|souffler|The wind *blew* all night.|She *has blown* out all the candles.
+catch|caught|caught|attraper|Tom *caught* a big fish last Sunday.|I *have caught* a cold.
+hide|hid|hidden|cacher, se cacher|The children *hid* behind the door.|Where *have* you *hidden* the presents?
+ride|rode|ridden|monter (à vélo, à cheval)|I *rode* my bike to school.|*Have* you ever *ridden* a horse?
+rise|rose|risen|se lever, monter|The sun *rose* at six o'clock.|Prices *have risen* this year.
+shake|shook|shaken|secouer|The dog *shook* water all over me.|The news *has shaken* the whole town.
+steal|stole|stolen|voler (dérober)|Someone *stole* my bike last week.|Someone *has stolen* my pencil case!
+wake|woke|woken|réveiller, se réveiller|I *woke* up at seven.|*Has* the baby *woken* up yet?
+bite|bit|bitten|mordre|A dog *bit* my brother last year.|A mosquito *has bitten* me!
+show|showed|shown|montrer|She *showed* me her photos.|*Has* he *shown* you his new game?
+shine|shone|shone|briller|The sun *shone* all day yesterday.|The sun *has shone* every day this week.
+shoot|shot|shot|tirer|He *shot* the ball into the net.|The film crew *has shot* three scenes today.
+shut|shut|shut|fermer|She *shut* the door quietly.|*Have* you *shut* the windows?
+hit|hit|hit|frapper|The ball *hit* the window.|I *have hit* my head on the door!
+hurt|hurt|hurt|blesser, faire mal|I *hurt* my knee playing football.|*Have* you *hurt* yourself?
+spread|spread|spread|étaler, se répandre|She *spread* butter on her bread.|The news *has spread* fast.
+become|became|become|devenir|She *became* a doctor in 2015.|It *has become* very cold.
+feed|fed|fed|nourrir|I *fed* the cat this morning.|*Have* you *fed* the fish?
+dig|dug|dug|creuser|The dog *dug* a hole in the garden.|They *have dug* a pond in the garden.
+hang|hung|hung|accrocher, pendre|We *hung* the picture on the wall.|*Have* you *hung* up your coat?
+lend|lent|lent|prêter|She *lent* me her pen.|I *have lent* my bike to Tom.
+lay|laid|laid|poser, mettre (la table), pondre|He *laid* the table for dinner.|The hen *has laid* an egg.
+light|lit|lit|allumer|We *lit* the candles on the cake.|*Have* you *lit* the fire?
+seek|sought|sought|chercher|They *sought* help from the police.|Many people *have sought* her advice.
+sweep|swept|swept|balayer|I *swept* the kitchen floor.|*Have* you *swept* the yard?
+tear|tore|torn|déchirer|He *tore* his jeans on the fence.|Oh no, I *have torn* my shirt!
+stick|stuck|stuck|coller|She *stuck* a stamp on the letter.|Someone *has stuck* gum under my desk!
+swing|swung|swung|se balancer|The monkey *swung* from tree to tree.|The door *has swung* open.
+burn|burnt / burned|burnt / burned|brûler|I *burnt* my hand on the oven.|*Have* you *burnt* the toast again?
+dream|dreamt / dreamed|dreamt / dreamed|rêver|I *dreamt* about dragons last night.|She *has* always *dreamt* of visiting Japan.
+learn|learnt / learned|learnt / learned|apprendre|I *learnt* to swim when I was five.|We *have learnt* twenty new words this week.
+smell|smelt / smelled|smelt / smelled|sentir (une odeur)|The kitchen *smelt* of fresh bread.|I *have* never *smelt* anything so bad!
+spell|spelt / spelled|spelt / spelled|épeler|She *spelt* her name for the teacher.|You *have spelt* this word wrong.`;
+const P=`arise|arose|arisen|survenir, se lever|A problem *arose* during the trip.|A new problem *has arisen*.
+awake|awoke|awoken|se réveiller, réveiller|She *awoke* to the sound of rain.|The noise *has awoken* the baby.
+bear|bore|borne|supporter, porter|She *bore* the pain bravely.|He *has borne* a lot of bad news this year.
+beat|beat|beaten|battre|Our team *beat* the champions last week.|We *have* never *beaten* them before.
+bend|bent|bent|plier, se pencher|He *bent* down to tie his shoes.|Someone *has bent* my ruler!
+bet|bet|bet|parier|I *bet* my brother a euro that it would rain.|I *have* never *bet* any money.
+bind|bound|bound|lier, attacher|They *bound* the old letters together with string.|The workers *have bound* the books in leather.
+bleed|bled|bled|saigner|My nose *bled* during the match.|Your knee *has bled* onto your sock.
+breed|bred|bred|élever (des animaux)|My uncle *bred* horses on his farm.|They *have bred* rabbits for years.
+burst|burst|burst|éclater|The balloon *burst* with a loud bang.|Oh no, the pipe *has burst*!
+cast|cast|cast|jeter, lancer|The fisherman *cast* his net into the sea.|The director *has cast* her in the main role.
+cling|clung|clung|s'accrocher|The child *clung* to her mother's hand.|The wet shirt *has clung* to his back all day.
+creep|crept|crept|avancer sans bruit, ramper|The cat *crept* towards the bird.|Someone *has crept* into the kitchen!
+deal|dealt|dealt|distribuer, s'occuper de (deal with)|She *dealt* the cards to each player.|The teacher *has dealt* with the problem.
+dive|dived / dove|dived|plonger|He *dived* into the pool.|*Have* you ever *dived* from a high board?
+flee|fled|fled|fuir, s'enfuir|The thief *fled* when he saw the police.|Many families *have fled* the war.
+fling|flung|flung|lancer violemment|She *flung* her bag onto the bed.|He *has flung* his clothes all over the floor.
+forbid|forbade|forbidden|interdire|My parents *forbade* me to go out late.|The school *has forbidden* phones in class.
+grind|ground|ground|moudre|Grandpa *ground* the coffee beans by hand.|The mill *has ground* the wheat into flour.
+kneel|knelt / kneeled|knelt / kneeled|s'agenouiller|She *knelt* down to stroke the dog.|He *has knelt* on the wet grass.
+knit|knitted / knit|knitted / knit|tricoter|Grandma *knitted* me a scarf.|She *has knitted* three hats this winter.
+lean|leant / leaned|leant / leaned|se pencher, s'appuyer|He *leant* against the wall.|Someone *has leant* a bike against the door.
+leap|leapt / leaped|leapt / leaped|sauter, bondir|The cat *leapt* onto the table.|The frog *has leapt* into the pond.
+mow|mowed|mown / mowed|tondre (la pelouse)|Dad *mowed* the lawn on Saturday.|*Have* you *mown* the grass yet?
+prove|proved|proved / proven|prouver|She *proved* that she was right.|Scientists *have proved* the theory.
+quit|quit|quit|arrêter, quitter|He *quit* the football team last year.|She *has quit* her job.
+rid|rid|rid|débarrasser|They *rid* the town of rats.|The new law *has rid* the streets of litter.
+sew|sewed|sewn / sewed|coudre|Mum *sewed* a button on my coat.|*Have* you *sewn* your name on your PE kit?
+shed|shed|shed|perdre (poils, feuilles), verser (larmes)|The dog *shed* hair all over the sofa yesterday.|The snake *has shed* its skin.
+shrink|shrank|shrunk|rétrécir|My jumper *shrank* in the wash.|Oh no, my T-shirt *has shrunk*!
+slide|slid|slid|glisser|The children *slid* down the snowy hill.|The book *has slid* off the table.
+sow|sowed|sown / sowed|semer|The farmer *sowed* the seeds in spring.|We *have sown* tomatoes in the garden.
+speed|sped / speeded|sped / speeded|aller vite, foncer|The car *sped* down the road.|The train *has sped* past the station.
+spill|spilt / spilled|spilt / spilled|renverser (un liquide)|I *spilt* juice on my homework.|Who *has spilt* milk on the floor?
+spin|spun|spun|tourner, filer|The dancer *spun* round and round.|The spider *has spun* a huge web.
+spit|spat|spat|cracher|The baby *spat* out his food.|Someone *has spat* gum on the pavement.
+split|split|split|partager, fendre|We *split* the pizza into eight pieces.|The class *has split* into two teams.
+spoil|spoilt / spoiled|spoilt / spoiled|gâcher, abîmer|The rain *spoilt* our picnic.|You *have spoilt* the end of the film!
+spring|sprang|sprung|bondir, jaillir|The cat *sprang* onto the wall.|Flowers *have sprung* up all over the garden.
+sting|stung|stung|piquer|A bee *stung* me on the arm.|A wasp *has* just *stung* my brother.
+stink|stank|stunk|puer|The old fish *stank*.|The bin *has stunk* all week.
+strike|struck|struck|frapper|Lightning *struck* the old tree.|The clock *has* just *struck* twelve.
+string|strung|strung|enfiler, tendre (une corde)|She *strung* the beads into a necklace.|They *have strung* lights across the street.
+swear|swore|sworn|jurer|He *swore* to tell the truth.|She *has sworn* never to lie again.
+sweat|sweated / sweat|sweated / sweat|transpirer|We *sweated* a lot during the race.|I *have sweated* so much in this heat!
+swell|swelled|swollen / swelled|enfler, gonfler|His ankle *swelled* after the fall.|My finger *has swollen* up.
+thrust|thrust|thrust|pousser violemment, enfoncer|He *thrust* his hands into his pockets.|She *has thrust* a letter into my hand.
+tread|trod|trodden|marcher (sur)|He *trod* on my foot.|Someone *has trodden* mud into the carpet.
+weave|wove|woven|tisser|She *wove* a basket from reeds.|The spider *has woven* a web.
+weep|wept|wept|pleurer|She *wept* when she heard the news.|He *has wept* all night.`;
+const Q=`broadcast|broadcast|broadcast|diffuser (radio, télé)|The BBC *broadcast* the match live.|The radio *has broadcast* the news.
+forecast|forecast|forecast|prévoir (la météo)|The weatherman *forecast* snow last week.|They *have forecast* sunshine for the weekend.
+foresee|foresaw|foreseen|prévoir|Nobody *foresaw* the storm.|I *have foreseen* this problem.
+foretell|foretold|foretold|prédire|The old woman *foretold* his future.|Nobody *has* ever *foretold* the future correctly.
+offset|offset|offset|compenser|The good news *offset* the bad news.|Our savings *have offset* the extra costs.
+outbid|outbid|outbid|surenchérir sur|She *outbid* everyone for the painting.|Someone *has outbid* me online!
+outdo|outdid|outdone|surpasser|He *outdid* his brother in the exam.|You *have outdone* yourself this time!
+outgrow|outgrew|outgrown|devenir trop grand pour|She *outgrew* her shoes in six months.|Tom *has outgrown* his bike.
+outrun|outran|outrun|courir plus vite que|The deer *outran* the dog.|She *has outrun* everyone in the class.
+outsell|outsold|outsold|se vendre mieux que|This phone *outsold* all the others last year.|Her new book *has outsold* her first one.
+outshine|outshone|outshone|éclipser, surpasser|She *outshone* everyone in the play.|The young player *has outshone* the stars.
+overcome|overcame|overcome|surmonter|He *overcame* his fear of water.|She *has overcome* many difficulties.
+overdo|overdid|overdone|exagérer, trop cuire|I *overdid* the exercise and hurt my back.|The cook *has overdone* the steak.
+overdraw|overdrew|overdrawn|mettre (son compte) à découvert|He *overdrew* his bank account last month.|I *have overdrawn* my account again.
+overeat|overate|overeaten|trop manger|We *overate* at the Christmas dinner.|I think I *have overeaten*.
+overhang|overhung|overhung|surplomber|A big rock *overhung* the path.|The branches *have overhung* the fence for years.
+overhear|overheard|overheard|entendre par hasard|I *overheard* my parents' secret.|*Have* you *overheard* anything interesting?
+overlay|overlaid|overlaid|recouvrir|She *overlaid* the cake with chocolate.|The artist *has overlaid* the picture with gold.
+overpay|overpaid|overpaid|trop payer|I *overpaid* for these shoes.|We *have overpaid* the bill by ten euros.
+override|overrode|overridden|annuler, passer outre|The head teacher *overrode* the decision.|The pilot *has overridden* the autopilot.
+overrun|overran|overrun|dépasser (le temps), envahir|The meeting *overran* by an hour.|Mice *have overrun* the old house.
+oversee|oversaw|overseen|superviser|Mrs Smith *oversaw* the school trip.|She *has overseen* the project from the start.
+oversell|oversold|oversold|survendre|The airline *oversold* the flight.|The shop *has oversold* the tickets.
+overshoot|overshot|overshot|dépasser (une cible)|The plane *overshot* the runway.|We *have overshot* our exit on the motorway.
+oversleep|overslept|overslept|ne pas se réveiller à temps|I *overslept* and missed the bus.|Oh no, I *have overslept* again!
+overtake|overtook|overtaken|dépasser, doubler|The car *overtook* a lorry.|She *has overtaken* everyone in the race.
+overthrow|overthrew|overthrown|renverser (un gouvernement)|The people *overthrew* the king.|The rebels *have overthrown* the government.
+preset|preset|preset|régler à l'avance|Dad *preset* the oven to 180 degrees.|I *have preset* my alarm for seven.
+rebuild|rebuilt|rebuilt|reconstruire|They *rebuilt* the school after the fire.|The town *has rebuilt* the old bridge.
+redo|redid|redone|refaire|I *redid* my homework because it was messy.|She *has redone* the drawing three times.
+relay|relaid|relaid|reposer (un sol, un câble)|The workers *relaid* the kitchen floor.|They *have relaid* the cables under the road.
+remake|remade|remade|refaire (un film)|They *remade* the old film with new actors.|Hollywood *has remade* many old films.
+repay|repaid|repaid|rembourser|I *repaid* the money I owed my sister.|*Have* you *repaid* the money yet?
+reset|reset|reset|réinitialiser|I *reset* my password yesterday.|*Have* you *reset* the clock?
+rewind|rewound|rewound|rembobiner, revenir en arrière|He *rewound* the video to watch the goal again.|I *have rewound* the song three times.
+rewrite|rewrote|rewritten|réécrire|She *rewrote* the essay in neat handwriting.|I *have rewritten* my story twice.
+undertake|undertook|undertaken|entreprendre|They *undertook* a long journey across Africa.|The town *has undertaken* a big project.
+undo|undid|undone|défaire, annuler|He *undid* his shoelaces.|I *have undone* my last change.
+upset|upset|upset|contrarier, renverser|The bad news *upset* her.|*Have* I *upset* you?`;
+const R=`abide|abode / abided|abode / abided|demeurer, respecter (abide by)|In the story, the old hermit *abode* in a cave.|They *have* always *abided* by the rules.
+beget|begot|begotten|engendrer|In the old story, the king *begot* three sons.|Violence *has* often *begotten* more violence.
+behold|beheld|beheld|contempler|The travellers *beheld* a beautiful valley.|Never *have* I *beheld* such a sight.
+bereave|bereaved / bereft|bereaved / bereft|priver (d'un proche)|The accident *bereaved* the whole village.|The war *has bereft* many families.
+beseech|besought / beseeched|besought / beseeched|implorer|He *besought* the king for mercy.|She *has besought* him to stay.
+bid|bid / bade|bid / bidden|faire une offre (enchères), ordonner|He *bid* fifty euros for the old clock.|She *has bid* for the painting.
+chide|chided / chid|chided / chidden|gronder|The teacher *chided* him for being late.|Mum *has chided* us for leaving a mess.
+cleave|cleaved / cleft / clove|cleaved / cleft / cloven|fendre|The axe *cleaved* the log in two.|The storm *has cleft* the old tree in half.
+clothe|clothed / clad|clothed / clad|habiller, vêtir|The charity *clothed* poor children.|Snow *has clad* the mountains in white.
+dwell|dwelt / dwelled|dwelt / dwelled|demeurer, s'attarder sur (dwell on)|Long ago, people *dwelt* in caves.|He *has dwelt* on his mistake for too long.
+forbear|forbore|forborne|s'abstenir|She *forbore* from saying anything rude.|He *has forborne* to complain.
+forsake|forsook|forsaken|abandonner|He *forsook* his home and went to sea.|Her friends *have* never *forsaken* her.
+gird|girded / girt|girded / girt|ceindre, se préparer|The knight *girded* his sword.|The team *has girded* itself for the final.
+heave|heaved / hove|heaved / hove|soulever (avec effort)|They *heaved* the heavy box onto the lorry.|We *have heaved* all the furniture upstairs.
+hew|hewed|hewn / hewed|tailler (à la hache)|The workers *hewed* stone from the mountain.|The sculptor *has hewn* a statue from the rock.
+lade|laded|laden / laded|charger|The sailors *laded* the ship with grain.|They *have laden* the camels with heavy bags.
+partake|partook|partaken|participer, prendre part|Everyone *partook* in the celebrations.|We *have partaken* in many school events.
+plead|pleaded / pled|pleaded / pled|plaider, supplier|The prisoner *pleaded* not guilty.|She *has pleaded* with her parents for a dog.
+rend|rent|rent|déchirer|A scream *rent* the silence of the night.|The storm *has rent* the sails.
+saw|sawed|sawn / sawed|scier|Dad *sawed* the branch off the tree.|*Have* you *sawn* the wood for the fire?
+shear|sheared|shorn / sheared|tondre (un mouton)|The farmer *sheared* the sheep in May.|The farmer *has shorn* all his sheep.
+shoe|shod|shod|ferrer (un cheval)|The blacksmith *shod* the horse.|*Has* the blacksmith *shod* the horses yet?
+slay|slew|slain|tuer (littéraire)|In the legend, the knight *slew* the dragon.|The hero *has slain* the monster!
+sling|slung|slung|lancer, suspendre|He *slung* his bag over his shoulder.|She *has slung* a hammock between two trees.
+slink|slunk|slunk|se faufiler (honteusement)|The dog *slunk* away with its tail between its legs.|The cat *has slunk* under the bed.
+slit|slit|slit|fendre, inciser|She *slit* open the envelope.|He *has slit* the bag with a knife.
+smite|smote|smitten|frapper (littéraire)|In the legend, the god *smote* the giant.|The storm *has smitten* the coast.
+strew|strewed|strewn / strewed|éparpiller|The children *strewed* toys all over the floor.|Someone *has strewn* rubbish across the park.
+stride|strode|stridden|marcher à grands pas|He *strode* into the room.|She *has stridden* across the field.
+strive|strove / strived|striven / strived|s'efforcer|She *strove* to be the best.|He *has* always *striven* to help others.
+thrive|thrived / throve|thrived / thriven|prospérer, s'épanouir|The plants *thrived* in the sun.|The business *has thrived* this year.
+wed|wed / wedded|wed / wedded|épouser, se marier|They *wed* in a small church.|They *have* just *wed*.`;
+const mk=(s,g)=>s.trim().split("\n").map(r=>{const[b,p,pp,fr,s1,s2]=r.split("|");return{b,p,pp,fr,s1,s2,g,core:g==="core"}});
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=t=>esc(t).replace(/\*([^*]+)\*/g,"<b>$1</b>");
+const ALL=[...mk(C,"core"),...mk(X,"extra"),...mk(P,"plus"),...mk(Q,"prefix"),...mk(R,"rare")];
+const SETS=["core","extra","plus","prefix","rare"];
+const $=id=>document.getElementById(id);
+const KEY="irregular-verbs-v1";
+let st={mode:"flip",set:"core",known:[],streak:0,missed:[]};
+let deck=[],cur=null,flipped=false,total=0,round=[];
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>ALL.filter(v=>v.g===st.set);
+const setBtns=()=>{for(const s of SETS)$("s-"+s).setAttribute("aria-pressed",st.set===s)};
+const ok=(ans,form)=>{const a=ans.trim().toLowerCase().replace(/\s+/g," ");return a!==""&&(form.split(" / ").includes(a)||a===form)};
+
+function newRound(list){round=list||pool().map(v=>v.b);deck=shuffle([...round]);total=deck.length;st.missed=[];$("done").hidden=true;next()}
+function next(){
+  if(!deck.length){finish();return}
+  cur=ALL.find(v=>v.b===deck[0]);flipped=false;
+  const cd=$("card");cd.style.transition="none";cd.classList.remove("flip");void cd.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{cd.style.transition=""}));
+  $("base").textContent=cur.b;$("fr").textContent=cur.fr;$("b2").textContent=cur.b;$("ps").textContent=cur.p;$("pp").textContent=cur.pp;
+  $("ex1").innerHTML=hl(cur.s1);$("ps").classList.toggle("long",cur.p.length>10);$("pp").classList.toggle("long",cur.pp.length>10);$("ex2").innerHTML=hl(cur.s2);
+  $("corebadge").hidden=!cur.core;
+  $("count").textContent=`${total-deck.length+1} / ${total}`;
+  $("again").hidden=$("knew").hidden=true;$("turn").hidden=st.mode!=="flip";
+  $("msg").textContent="";
+  for(const i of["in-ps","in-pp"]){$(i).value="";$(i).className="";$(i).disabled=false}
+  $("check").textContent="Check";
+  $("hint").textContent=st.mode==="flip"?"Say both forms, then tap to check":"Type both forms below";
+  if(st.mode==="type")setTimeout(()=>$("in-ps").focus({preventScroll:true}),50);
+  stats();
+}
+function turn(){flipped=!flipped;$("card").classList.toggle("flip",flipped);if(st.mode==="flip"&&flipped){$("again").hidden=$("knew").hidden=false;$("turn").hidden=true}}
+function mark(good){
+  if(!cur)return;
+  if(good){if(!st.known.includes(cur.b))st.known.push(cur.b);st.streak++;deck.shift()}
+  else{st.known=st.known.filter(b=>b!==cur.b);st.streak=0;if(!st.missed.includes(cur.b))st.missed.push(cur.b);deck.push(deck.shift())}
+  save();next();
+}
+function check(e){
+  e.preventDefault();
+  if($("check").textContent==="Next"){mark(cur._good);return}
+  const a=ok($("in-ps").value,cur.p),b=ok($("in-pp").value,cur.pp);
+  $("in-ps").className=a?"right":"wrong";$("in-pp").className=b?"right":"wrong";
+  $("in-ps").disabled=$("in-pp").disabled=true;
+  cur._good=a&&b;
+  $("msg").textContent=cur._good?"Correct!":`${cur.b} – ${cur.p} – ${cur.pp}`;
+  $("msg").style.color=cur._good?"var(--ok)":"var(--card)";
+  if(!flipped)turn();
+  $("check").textContent="Next";$("check").focus();
+}
+function finish(){
+  cur=null;$("done").hidden=false;
+  const m=st.missed.length;
+  $("donetext").textContent=m?`You needed a second try on ${m} verb${m>1?"s":""}: ${st.missed.join(", ")}.`:"Every verb right the first time. Brilliant!";
+  $("redo").hidden=!m;stats();
+}
+function stats(){
+  const p=pool(),k=p.filter(v=>st.known.includes(v.b)).length;
+  $("known").textContent=`${k}/${p.length}`;$("streak").textContent=st.streak;
+  $("pbar").style.width=(total?((total-deck.length)/total*100):0)+"%";
+}
+function setMode(m){st.mode=m;$("m-flip").setAttribute("aria-pressed",m==="flip");$("m-type").setAttribute("aria-pressed",m==="type");$("typeform").hidden=m!=="type";$("flipbtns").hidden=m!=="flip";save();if(cur)next()}
+function setSet(s){st.set=s;setBtns();save();newRound()}
+
+$("card").addEventListener("click",()=>{if(cur)turn()});
+$("turn").addEventListener("click",turn);
+$("again").addEventListener("click",()=>mark(false));
+$("knew").addEventListener("click",()=>mark(true));
+$("typeform").addEventListener("submit",check);
+$("m-flip").addEventListener("click",()=>setMode("flip"));
+$("m-type").addEventListener("click",()=>setMode("type"));
+for(const s of SETS)$("s-"+s).addEventListener("click",()=>setSet(s));
+$("restart").addEventListener("click",()=>newRound());
+$("redo").addEventListener("click",()=>newRound([...st.missed]));
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||!cur||st.mode!=="flip")return;
+  if(e.key===" "){e.preventDefault();turn()}
+  else if(e.key==="1"&&flipped)mark(false);
+  else if(e.key==="2"&&flipped)mark(true);
+});
+
+function start(saved){
+  try{const s=saved&&saved.st?saved.st:JSON.parse(localStorage.getItem(KEY)||"null");if(s)st={...st,...s,missed:[]}}catch(e){}
+  if(!SETS.includes(st.set))st.set="core";
+  setMode(st.mode);
+  setBtns();
+  newRound();
+}
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
